@@ -270,9 +270,9 @@
                         transparan.
                     </p>
 
-                    <div class="mt-10 flex flex-wrap items-center gap-4">
+                    <div class="mt-10 flex flex-col sm:flex-row items-center gap-4">
                         <a href="#belanja"
-                            class="inline-flex items-center gap-3 bg-primary text-surface px-8 py-4 rounded-full font-semibold hover:bg-ink transition shadow-lg shadow-primary/20">
+                            class="w-full sm:w-auto inline-flex justify-center items-center gap-3 bg-primary text-surface px-8 py-4 rounded-full font-semibold hover:bg-ink transition shadow-lg shadow-primary/20">
                             Belanja Sekarang
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                 stroke-width="2">
@@ -280,7 +280,7 @@
                             </svg>
                         </a>
                         <a href="#katalog"
-                            class="inline-flex items-center gap-3 px-8 py-4 rounded-full font-semibold border border-ink/15 hover:border-ink hover:bg-surface transition">
+                            class="w-full sm:w-auto inline-flex justify-center items-center gap-3 px-8 py-4 rounded-full font-semibold border border-ink/15 hover:border-ink hover:bg-surface transition">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                 stroke-width="1.8">
                                 <rect x="4" y="4" width="6" height="6" />
@@ -309,35 +309,35 @@
                     </div>
                 </div>
 
-                <div class="lg:col-span-6 relative" data-aos="fade-left" data-aos-duration="1000">
+                <div class="lg:col-span-6 relative z-10" data-aos="fade-left" data-aos-duration="1000">
                     <div class="relative w-full aspect-[4/5] sm:aspect-square lg:aspect-[4/5] rounded-[2rem] overflow-hidden shadow-2xl">
                         <img src="assets/hero_bg.png"
                             alt="Sayuran segar dari lahan"
                             class="w-full h-full object-cover scale-105 transform hover:scale-100 transition duration-[2s] ease-out" />
                         <div class="absolute inset-0 bg-gradient-to-t from-ink/40 to-transparent"></div>
+                    </div>
                         
-                        <div class="absolute top-8 left-8 sm:-left-6 sm:top-12 bg-surface/95 backdrop-blur-md border border-line rounded-2xl p-4 shadow-xl max-w-[220px]"
-                            data-aos="zoom-in" data-aos-delay="400">
-                            <div class="flex items-center gap-3">
-                                <img src="assets/farmer_portrait.png"
-                                    class="w-12 h-12 rounded-full object-cover border-2 border-surface" alt="Petani" />
-                                <div>
-                                    <div class="text-sm font-semibold text-ink">Pak Asep</div>
-                                    <div class="text-[10px] text-muted uppercase tracking-widest font-bold mt-0.5">Petani Lembang</div>
-                                </div>
+                    <div class="absolute -left-4 top-12 sm:-left-8 sm:top-16 bg-surface/95 backdrop-blur-md border border-line rounded-2xl p-4 shadow-xl max-w-[220px]"
+                        data-aos="zoom-in" data-aos-delay="400">
+                        <div class="flex items-center gap-3">
+                            <img src="assets/farmer_portrait.png"
+                                class="w-12 h-12 rounded-full object-cover border-2 border-surface shadow-sm" alt="Petani" />
+                            <div>
+                                <div class="text-sm font-semibold text-ink">Pak Asep</div>
+                                <div class="text-[10px] text-muted uppercase tracking-widest font-bold mt-0.5">Petani Lembang</div>
                             </div>
-                            <p class="text-xs text-muted mt-3 leading-relaxed italic">"Tomat cherry panen pagi ini — 38kg sudah masuk sortir."</p>
                         </div>
-                        
-                        <div class="absolute bottom-8 right-8 sm:-right-4 sm:bottom-12 bg-ink/95 backdrop-blur-md text-surface rounded-2xl p-5 shadow-2xl border border-surface/10"
-                            data-aos="zoom-in" data-aos-delay="600">
-                            <div class="eyebrow text-accent text-[9px] flex items-center gap-2">
-                                <span class="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"></span>
-                                Live · Lembang
-                            </div>
-                            <div class="mt-2 font-display text-2xl">22° <span class="text-surface/60 font-sans text-xl">Cerah</span></div>
-                            <div class="text-xs text-surface/70 mt-1">Cuaca ideal panen daun hijau</div>
+                        <p class="text-xs text-muted mt-3 leading-relaxed italic">"Tomat cherry panen pagi ini — 38kg sudah masuk sortir."</p>
+                    </div>
+                    
+                    <div class="absolute -right-4 bottom-12 sm:-right-8 sm:bottom-16 bg-ink/95 backdrop-blur-md text-surface rounded-2xl p-5 shadow-2xl border border-surface/10"
+                        data-aos="zoom-in" data-aos-delay="600">
+                        <div class="eyebrow text-accent text-[9px] flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"></span>
+                            Live · Lembang
                         </div>
+                        <div class="mt-2 font-display text-2xl">22° <span class="text-surface/60 font-sans text-xl">Cerah</span></div>
+                        <div class="text-xs text-surface/70 mt-1">Cuaca ideal panen daun hijau</div>
                     </div>
                 </div>
             </div>
