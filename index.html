@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FreshFarm Market — Dari Lahan ke Meja Makan Anda</title>
+    <meta name="description"
+        content="FreshFarm Market adalah platform digital yang menghubungkan petani lokal dengan konsumen. Sayuran, buah, dan produk pertanian segar dengan rantai pasok transparan." />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1C3F2B',     // Deep earthy green
+                        secondary: '#4A6756',   // Muted green
+                        accent: '#C79A5E',      // Muted gold/terracotta
+                        surface: '#FDFBF7',     // Creamy off-white
+                        ink: '#1A1A1A',         // Rich black
+                        muted: '#737373',       // Warm gray
+                        line: '#EAE6DF'         // Subtle border
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                        display: ['"Playfair Display"', 'Georgia', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+            background: #FDFBF7;
+            color: #1A1A1A;
+        }
+
+        body {
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        .font-display {
+            font-family: 'Playfair Display', Georgia, serif;
+            letter-spacing: -0.01em;
+        }
+
+        .eyebrow {
+            font-size: 12px;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .hairline {
+            height: 1px;
+            background: #E8E6DD;
+        }
+
+        .grain {
+            background-image: radial-gradient(rgba(31, 41, 55, 0.035) 1px, transparent 1px);
+            background-size: 4px 4px;
+        }
+
+        .marquee {
+            display: flex;
+            gap: 3rem;
+            animation: scroll 40s linear infinite;
+            white-space: nowrap;
+        }
+
+        @keyframes scroll {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        .ticker-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            color: #1F2937;
+            font-weight: 500;
+        }
+
+        .ticker-item::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 9999px;
+            background: #D4A84F;
+        }
+
+        .product-card {
+            transition: transform .45s cubic-bezier(.2, .7, .2, 1), box-shadow .45s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .timeline-line {
+            background: linear-gradient(to right, transparent, #2E7D32 15%, #2E7D32 85%, transparent);
+        }
+
+        details>summary {
+            list-style: none;
+            cursor: pointer;
+        }
+
+        details>summary::-webkit-details-marker {
+            display: none;
+        }
+
+        details[open] .chev {
+            transform: rotate(180deg);
+        }
+
+        .chev {
+            transition: transform .3s ease;
+        }
+
+        .tag {
+            font-size: 10px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        :focus-visible {
+            outline: 2px solid #C79A5E;
+            outline-offset: 2px;
+        }
+
+        /* Mobile Menu Transitions */
+        #mobile-menu {
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s;
+        }
+        #mobile-menu.open {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+        #mobile-menu.closed {
+            transform: translateY(-20px);
+            opacity: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body class="bg-surface">
+
+    <!-- Announcement bar -->
+    <div class="bg-ink text-surface text-[11px] tracking-widest uppercase">
+        <div class="max-w-7xl mx-auto px-6 py-2.5 flex items-center justify-between">
+            <span class="hidden sm:inline">Panen minggu ini dari Cianjur, Lembang, dan Pangalengan</span>
+            <span class="sm:hidden">Panen minggu ini</span>
+            <div class="flex items-center gap-5">
+                <span class="hidden md:inline">ID · EN</span>
+                <span class="flex items-center gap-1.5"><span
+                        class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span> Pengiriman aktif</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAV -->
+    <header id="main-header" class="sticky top-0 z-40 bg-surface/90 backdrop-blur-md border-b border-line transition-colors duration-300">
+        <nav class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#top" class="flex items-center gap-2.5 relative z-50">
+                <svg width="30" height="30" viewBox="0 0 40 40" fill="none">
+                    <circle cx="20" cy="20" r="19" stroke="#1C3F2B" stroke-width="1.5" />
+                    <path d="M20 8 C14 14 14 26 20 32 C26 26 26 14 20 8Z" fill="#1C3F2B" />
+                    <path d="M20 8 L20 32" stroke="#FDFBF7" stroke-width="1" />
+                </svg>
+                <span class="font-display text-xl font-semibold tracking-tight">FreshFarm<span
+                        class="text-accent">.</span></span>
+            </a>
+
+            <div class="hidden lg:flex items-center gap-10 text-sm font-medium">
+                <a href="#katalog" class="hover:text-accent transition">Katalog</a>
+                <a href="#cara-kerja" class="hover:text-accent transition">Cara Kerja</a>
+                <a href="#jadwal" class="hover:text-accent transition">Jadwal</a>
+                <a href="#area" class="hover:text-accent transition">Area Layanan</a>
+                <a href="#cerita" class="hover:text-accent transition">Cerita Petani</a>
+            </div>
+
+            <div class="flex items-center gap-3 relative z-50">
+                <button
+                    class="hidden md:inline-flex items-center gap-2 text-sm font-medium hover:text-accent transition">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.8">
+                        <circle cx="11" cy="11" r="7" />
+                        <path d="m20 20-3.5-3.5" />
+                    </svg>
+                    Cari
+                </button>
+                <a href="#belanja"
+                    class="group hidden sm:inline-flex items-center gap-2 bg-ink text-surface text-sm font-medium px-6 py-2.5 rounded-full hover:bg-primary transition">
+                    Keranjang <span
+                        class="bg-accent text-ink text-[11px] font-bold rounded-full w-5 h-5 flex items-center justify-center">2</span>
+                </a>
+                <button id="menu-toggle" class="lg:hidden p-2 -mr-2 text-ink" aria-label="Toggle Menu">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 12h18M3 6h18M3 18h18" id="menu-icon-path"/>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+        
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="closed fixed inset-0 top-20 bg-surface z-30 lg:hidden flex flex-col px-6 py-8 border-t border-line">
+            <div class="flex flex-col gap-6 text-2xl font-display">
+                <a href="#katalog" class="mobile-link">Katalog</a>
+                <a href="#cara-kerja" class="mobile-link">Cara Kerja</a>
+                <a href="#jadwal" class="mobile-link">Jadwal</a>
+                <a href="#area" class="mobile-link">Area Layanan</a>
+                <a href="#cerita" class="mobile-link">Cerita Petani</a>
+            </div>
+            <div class="mt-auto pb-8">
+                <a href="#belanja"
+                    class="w-full group inline-flex justify-center items-center gap-2 bg-ink text-surface text-base font-medium px-6 py-4 rounded-full hover:bg-primary transition">
+                    Lihat Keranjang (2)
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main id="top">
+
+        <!-- ============ HERO ============ -->
+        <section class="relative overflow-hidden pt-16 lg:pt-24 pb-24 lg:pb-32">
+            <!-- Background element -->
+            <div class="absolute inset-0 bg-surface -z-10"></div>
+            
+            <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                <div class="lg:col-span-6 z-10" data-aos="fade-right" data-aos-duration="900">
+                    <div
+                        class="inline-flex items-center gap-2 bg-white/80 backdrop-blur-sm border border-line rounded-full px-3 py-1.5 mb-8 shadow-sm">
+                        <span class="eyebrow text-primary text-[10px]">Musim Panen 2026</span>
+                        <span class="text-xs text-muted">· Edisi Juni</span>
+                    </div>
+                    <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl leading-[1.05] tracking-tight font-medium text-ink">
+                        Dari <em class="italic text-primary">lahan</em><br />
+                        ke meja makan,<br />
+                        dalam <span class="relative inline-block">
+                            <span class="relative z-10">48 jam</span>
+                            <span class="absolute inset-x-0 bottom-1 h-3 bg-accent/30 -z-0"></span>
+                        </span>.
+                    </h1>
+                    <p class="mt-8 text-lg text-muted max-w-xl leading-relaxed">
+                        FreshFarm Market menghubungkan Anda langsung dengan 140+ petani lokal di Jawa Barat. Tanpa
+                        perantara, tanpa komisi tersembunyi, dengan jadwal panen yang dapat Anda pantau secara
+                        transparan.
+                    </p>
+
+                    <div class="mt-10 flex flex-wrap items-center gap-4">
+                        <a href="#belanja"
+                            class="inline-flex items-center gap-3 bg-primary text-surface px-8 py-4 rounded-full font-semibold hover:bg-ink transition shadow-lg shadow-primary/20">
+                            Belanja Sekarang
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M5 12h14M13 5l7 7-7 7" />
+                            </svg>
+                        </a>
+                        <a href="#katalog"
+                            class="inline-flex items-center gap-3 px-8 py-4 rounded-full font-semibold border border-ink/15 hover:border-ink hover:bg-surface transition">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.8">
+                                <rect x="4" y="4" width="6" height="6" />
+                                <rect x="14" y="4" width="6" height="6" />
+                                <rect x="4" y="14" width="6" height="6" />
+                                <rect x="14" y="14" width="6" height="6" />
+                            </svg>
+                            Lihat Produk
+                        </a>
+                    </div>
+
+                    <!-- trust indicators -->
+                    <div class="mt-14 pt-8 border-t border-line grid grid-cols-3 gap-6">
+                        <div>
+                            <div class="font-display text-3xl font-semibold text-ink">140<span class="text-accent">+</span></div>
+                            <div class="text-[10px] uppercase tracking-widest text-muted mt-2 font-bold">Petani Mitra</div>
+                        </div>
+                        <div>
+                            <div class="font-display text-3xl font-semibold text-ink">48<span class="text-accent">h</span></div>
+                            <div class="text-[10px] uppercase tracking-widest text-muted mt-2 font-bold">Dari Panen</div>
+                        </div>
+                        <div>
+                            <div class="font-display text-3xl font-semibold text-ink">4.9<span class="text-accent">/5</span></div>
+                            <div class="text-[10px] uppercase tracking-widest text-muted mt-2 font-bold">12.4k Ulasan</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 relative" data-aos="fade-left" data-aos-duration="1000">
+                    <div class="relative w-full aspect-[4/5] sm:aspect-square lg:aspect-[4/5] rounded-[2rem] overflow-hidden shadow-2xl">
+                        <img src="assets/hero_bg.png"
+                            alt="Sayuran segar dari lahan"
+                            class="w-full h-full object-cover scale-105 transform hover:scale-100 transition duration-[2s] ease-out" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-ink/40 to-transparent"></div>
+                        
+                        <div class="absolute top-8 left-8 sm:-left-6 sm:top-12 bg-surface/95 backdrop-blur-md border border-line rounded-2xl p-4 shadow-xl max-w-[220px]"
+                            data-aos="zoom-in" data-aos-delay="400">
+                            <div class="flex items-center gap-3">
+                                <img src="assets/farmer_portrait.png"
+                                    class="w-12 h-12 rounded-full object-cover border-2 border-surface" alt="Petani" />
+                                <div>
+                                    <div class="text-sm font-semibold text-ink">Pak Asep</div>
+                                    <div class="text-[10px] text-muted uppercase tracking-widest font-bold mt-0.5">Petani Lembang</div>
+                                </div>
+                            </div>
+                            <p class="text-xs text-muted mt-3 leading-relaxed italic">"Tomat cherry panen pagi ini — 38kg sudah masuk sortir."</p>
+                        </div>
+                        
+                        <div class="absolute bottom-8 right-8 sm:-right-4 sm:bottom-12 bg-ink/95 backdrop-blur-md text-surface rounded-2xl p-5 shadow-2xl border border-surface/10"
+                            data-aos="zoom-in" data-aos-delay="600">
+                            <div class="eyebrow text-accent text-[9px] flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"></span>
+                                Live · Lembang
+                            </div>
+                            <div class="mt-2 font-display text-2xl">22° <span class="text-surface/60 font-sans text-xl">Cerah</span></div>
+                            <div class="text-xs text-surface/70 mt-1">Cuaca ideal panen daun hijau</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Marquee -->
+            <div class="mt-20 border-y border-line bg-white overflow-hidden py-4">
+                <div class="marquee text-sm">
+                    <div class="marquee">
+                        <span class="ticker-item">Selada Keriting · Panen Pagi</span>
+                        <span class="ticker-item">Tomat Cherry Merah · Lembang</span>
+                        <span class="ticker-item">Wortel Baby · Pangalengan</span>
+                        <span class="ticker-item">Strawberry Manis · Ciwidey</span>
+                        <span class="ticker-item">Kale Organik · Cianjur</span>
+                        <span class="ticker-item">Kemangi Segar · Garut</span>
+                        <span class="ticker-item">Bayam Merah · Subang</span>
+                        <span class="ticker-item">Paprika Kuning · Lembang</span>
+                        <span class="ticker-item">Selada Keriting · Panen Pagi</span>
+                        <span class="ticker-item">Tomat Cherry Merah · Lembang</span>
+                        <span class="ticker-item">Wortel Baby · Pangalengan</span>
+                        <span class="ticker-item">Strawberry Manis · Ciwidey</span>
+                        <span class="ticker-item">Kale Organik · Cianjur</span>
+                        <span class="ticker-item">Kemangi Segar · Garut</span>
+                        <span class="ticker-item">Bayam Merah · Subang</span>
+                        <span class="ticker-item">Paprika Kuning · Lembang</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ FEATURED CATEGORIES ============ -->
+        <section id="katalog" class="py-24 lg:py-32">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="flex flex-wrap items-end justify-between gap-6 mb-16">
+                    <div class="max-w-2xl" data-aos="fade-up">
+                        <span class="eyebrow text-primary">01 · Katalog</span>
+                        <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl mt-4 leading-tight">Empat kategori, <em
+                                class="italic">ribuan</em> alasan kembali tiap minggu.</h2>
+                    </div>
+                    <p class="text-muted max-w-sm" data-aos="fade-up" data-aos-delay="100">
+                        Setiap kategori dikelola langsung oleh kelompok tani berbeda. Kami memverifikasi asal-usul dan
+                        sertifikasi organik sebelum produk masuk ke platform.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-12 gap-5">
+                    <!-- Large -->
+                    <a href="#"
+                        class="col-span-12 md:col-span-7 group relative block rounded-3xl overflow-hidden h-[480px] shadow-lg"
+                        data-aos="fade-up">
+                        <img src="assets/cat_veg.png"
+                            class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-[1.2s]"
+                            alt="Sayuran Segar" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/20 to-transparent"></div>
+                        <div class="absolute inset-0 p-8 flex flex-col justify-between text-white">
+                            <div class="flex items-center justify-between">
+                                <span class="tag bg-accent text-ink px-3 py-1 rounded-full">Unggulan</span>
+                                <span class="text-xs">186 produk</span>
+                            </div>
+                            <div>
+                                <div class="text-xs uppercase tracking-[0.25em] text-surface/70 mb-2">Kategori 01</div>
+                                <h3 class="font-display text-4xl lg:text-5xl mb-3">Sayuran Segar</h3>
+                                <p class="text-surface/80 max-w-md">Daun hijau, umbi-umbian, sayuran batang — dipanen
+                                    pagi, dikirim sore hari yang sama.</p>
+                                <div class="mt-6 inline-flex items-center gap-2 text-sm font-medium">
+                                    Jelajahi <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2">
+                                        <path d="M5 12h14M13 5l7 7-7 7" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- 3 small -->
+                    <div class="col-span-12 md:col-span-5 grid grid-cols-2 md:grid-cols-1 gap-5">
+                        <a href="#" class="group relative block rounded-3xl overflow-hidden h-56 md:h-[230px] shadow-lg"
+                            data-aos="fade-up" data-aos-delay="100">
+                            <img src="assets/cat_fruit.png"
+                                class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-[1.2s]"
+                                alt="Buah-buahan" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-ink/75 to-transparent"></div>
+                            <div class="absolute inset-0 p-6 flex flex-col justify-end text-white">
+                                <div class="text-[10px] uppercase tracking-[0.25em] text-surface/70">Kategori 02</div>
+                                <h3 class="font-display text-2xl mt-1">Buah-Buahan</h3>
+                                <div class="mt-3 text-xs flex items-center gap-2">84 produk <span
+                                        class="w-1 h-1 rounded-full bg-accent"></span> Musiman</div>
+                            </div>
+                        </a>
+
+                        <a href="#" class="group relative block rounded-3xl overflow-hidden h-56 md:h-[230px] shadow-lg"
+                            data-aos="fade-up" data-aos-delay="200">
+                            <img src="assets/cat_herb.png"
+                                class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-[1.2s]"
+                                alt="Rempah & Herbal" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-ink/75 to-transparent"></div>
+                            <div class="absolute inset-0 p-6 flex flex-col justify-end text-white">
+                                <div class="text-[10px] uppercase tracking-[0.25em] text-surface/70">Kategori 03</div>
+                                <h3 class="font-display text-2xl mt-1">Rempah & Herbal</h3>
+                                <div class="mt-3 text-xs flex items-center gap-2">52 produk <span
+                                        class="w-1 h-1 rounded-full bg-accent"></span> Lokal</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ POPULAR PRODUCTS ============ -->
+        <section class="py-24 lg:py-32 bg-white border-y border-line">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="flex items-center justify-between mb-14 flex-wrap gap-6">
+                    <div data-aos="fade-up">
+                        <span class="eyebrow text-primary">02 · Paling Dicari</span>
+                        <h2 class="font-display text-4xl sm:text-5xl mt-4 leading-tight">Pilihan minggu ini.</h2>
+                    </div>
+                    <div class="flex items-center gap-2" data-aos="fade-up" data-aos-delay="100">
+                        <button class="px-5 py-2 text-sm font-medium rounded-full bg-ink text-surface">Semua</button>
+                        <button
+                            class="px-5 py-2 text-sm font-medium rounded-full border border-line hover:border-ink transition">Sayur</button>
+                        <button
+                            class="px-5 py-2 text-sm font-medium rounded-full border border-line hover:border-ink transition">Buah</button>
+                        <button
+                            class="px-5 py-2 text-sm font-medium rounded-full border border-line hover:border-ink transition">Herbal</button>
+                    </div>
+                </div>
+
+                <!-- Featured product banner -->
+                <div class="grid lg:grid-cols-12 gap-8 mb-12 items-center" data-aos="fade-up">
+                    <div class="lg:col-span-5">
+                        <div class="aspect-[4/5] rounded-3xl overflow-hidden bg-surface shadow-xl">
+                            <img src="assets/prod_veg.png"
+                                class="w-full h-full object-cover" alt="Keranjang Panen Mingguan" />
+                        </div>
+                    </div>
+                    <div class="lg:col-span-7">
+                        <div class="flex items-center gap-3 mb-5">
+                            <span class="tag bg-accent text-ink px-3 py-1 rounded-full">Pilihan Editor</span>
+                            <span class="text-xs text-muted">Tersisa 12 paket</span>
+                        </div>
+                        <h3 class="font-display text-3xl sm:text-4xl lg:text-5xl leading-tight">Keranjang Panen Mingguan
+                            — Lembang Edisi Juni</h3>
+                        <p class="mt-5 text-muted text-lg leading-relaxed max-w-xl">
+                            Paket berisi 8 jenis sayuran musiman dari Koperasi Tani Lembang: kale, selada romaine, baby
+                            carrot, tomat cherry, paprika, timun jepang, kemangi, dan daun bawang.
+                        </p>
+                        <div class="mt-8 flex items-center gap-6 flex-wrap">
+                            <div>
+                                <div class="text-xs uppercase tracking-wider text-muted">Harga langganan</div>
+                                <div class="font-display text-4xl font-semibold mt-1">Rp 185.000<span
+                                        class="text-base text-muted font-sans font-normal">/paket</span></div>
+                            </div>
+                            <a href="#belanja"
+                                class="inline-flex items-center gap-2 bg-primary text-white px-6 py-3.5 rounded-full font-semibold hover:bg-ink transition">
+                                Pesan Minggu Ini
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M5 12h14M13 5l7 7-7 7" />
+                                </svg>
+                            </a>
+                        </div>
+                        <div class="mt-8 flex flex-wrap gap-2">
+                            <span
+                                class="text-[11px] uppercase tracking-wider px-3 py-1.5 rounded-full bg-surface border border-line">Organik</span>
+                            <span
+                                class="text-[11px] uppercase tracking-wider px-3 py-1.5 rounded-full bg-surface border border-line">Pesticide-free</span>
+                            <span
+                                class="text-[11px] uppercase tracking-wider px-3 py-1.5 rounded-full bg-surface border border-line">Dikirim
+                                Jumat</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product grid -->
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <!-- Product 1 -->
+                    <article class="product-card group bg-surface rounded-2xl p-4 border border-line shadow-sm hover:shadow-md"
+                        data-aos="fade-up">
+                        <div class="aspect-square rounded-xl overflow-hidden bg-white mb-4 relative">
+                            <img src="assets/cat_veg.png"
+                                class="w-full h-full object-cover group-hover:scale-105 transition duration-700"
+                                alt="Kale" />
+                            <span
+                                class="absolute top-3 left-3 tag bg-secondary/90 text-white px-2.5 py-1 rounded-full">Tersedia</span>
+                            <button
+                                class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white flex items-center justify-center hover:bg-ink hover:text-white transition">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.8">
+                                    <path
+                                        d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.7z" />
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="text-[10px] uppercase tracking-wider text-muted">Lembang · 500g</div>
+                        <h4 class="font-medium mt-1.5">Kale Keriting Organik</h4>
+                        <p class="text-xs text-muted mt-1">Dipotong pagi, daun renyah tanpa pestisida sintetis.</p>
+                        <div class="mt-4 flex items-center justify-between">
+                            <div class="font-display text-xl font-semibold">Rp 32.000</div>
+                            <button
+                                class="w-9 h-9 rounded-full bg-ink text-surface flex items-center justify-center hover:bg-primary transition">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M12 5v14M5 12h14" />
+                                </svg>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Product 2 -->
+                    <article class="product-card group bg-surface rounded-2xl p-4 border border-line shadow-sm hover:shadow-md" data-aos="fade-up"
+                        data-aos-delay="100">
+                        <div class="aspect-square rounded-xl overflow-hidden bg-white mb-4 relative">
+                            <img src="assets/cat_fruit.png"
+                                class="w-full h-full object-cover group-hover:scale-105 transition duration-700"
+                                alt="Tomat Cherry" />
+                            <span class="absolute top-3 left-3 tag bg-accent text-ink px-2.5 py-1 rounded-full">Baru
+                                Panen</span>
+                        </div>
+                        <div class="text-[10px] uppercase tracking-wider text-muted">Ciwidey · 250g</div>
+                        <h4 class="font-medium mt-1.5">Tomat Cherry Merah</h4>
+                        <p class="text-xs text-muted mt-1">Manis alami, Brix 8+, cocok untuk salad atau camilan.</p>
+                        <div class="mt-4 flex items-center justify-between">
+                            <div class="font-display text-xl font-semibold">Rp 28.000</div>
+                            <button
+                                class="w-9 h-9 rounded-full bg-ink text-surface flex items-center justify-center hover:bg-primary transition">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M12 5v14M5 12h14" />
+                                </svg>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Product 3 -->
+                    <article class="product-card group bg-surface rounded-2xl p-4 border border-line shadow-sm hover:shadow-md" data-aos="fade-up"
+                        data-aos-delay="200">
+                        <div class="aspect-square rounded-xl overflow-hidden bg-white mb-4 relative">
+                            <img src="assets/hero_bg.png"
+                                class="w-full h-full object-cover group-hover:scale-105 transition duration-700"
+                                alt="Wortel Baby" />
+                            <span
+                                class="absolute top-3 left-3 tag bg-ink text-surface px-2.5 py-1 rounded-full">Preorder</span>
+                        </div>
+                        <div class="text-[10px] uppercase tracking-wider text-muted">Pangalengan · 1kg</div>
+                        <h4 class="font-medium mt-1.5">Wortel Baby Premium</h4>
+                        <p class="text-xs text-muted mt-1">Ukuran seragam, manis renyah, tanah vulkanik.</p>
+                        <div class="mt-4 flex items-center justify-between">
+                            <div class="font-display text-xl font-semibold">Rp 45.000</div>
+                            <button
+                                class="w-9 h-9 rounded-full bg-ink text-surface flex items-center justify-center hover:bg-primary transition">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M12 5v14M5 12h14" />
+                                </svg>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Product 4 -->
+                    <article class="product-card group bg-surface rounded-2xl p-4 border border-line shadow-sm hover:shadow-md" data-aos="fade-up"
+                        data-aos-delay="300">
+                        <div class="aspect-square rounded-xl overflow-hidden bg-white mb-4 relative">
+                            <img src="assets/cat_herb.png"
+                                class="w-full h-full object-cover group-hover:scale-105 transition duration-700"
+                                alt="Kemangi Segar" />
+                            <span
+                                class="absolute top-3 left-3 tag bg-secondary/90 text-white px-2.5 py-1 rounded-full">Tersedia</span>
+                        </div>
+                        <div class="text-[10px] uppercase tracking-wider text-muted">Garut · 100g</div>
+                        <h4 class="font-medium mt-1.5">Kemangi Segar</h4>
+                        <p class="text-xs text-muted mt-1">Aroma kuat, ditanam tumpang sari dengan cabai.</p>
+                        <div class="mt-4 flex items-center justify-between">
+                            <div class="font-display text-xl font-semibold">Rp 12.000</div>
+                            <button
+                                class="w-9 h-9 rounded-full bg-ink text-surface flex items-center justify-center hover:bg-primary transition">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M12 5v14M5 12h14" />
+                                </svg>
+                            </button>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="mt-14 text-center" data-aos="fade-up">
+                    <a href="#belanja"
+                        class="inline-flex items-center gap-2 text-sm font-medium underline underline-offset-8 decoration-primary decoration-2 hover:text-primary transition">
+                        Lihat seluruh katalog (420 produk) →
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ HOW IT WORKS ============ -->
+        <section id="cara-kerja" class="py-24 lg:py-32 bg-surface relative">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="max-w-3xl mb-20" data-aos="fade-up">
+                    <span class="eyebrow text-primary">03 · Cara Kerja</span>
+                    <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl mt-4 leading-tight">Rantai pasok yang bisa
+                        Anda <em class="italic">lacak</em>, langkah demi langkah.</h2>
+                    <p class="mt-6 text-muted text-lg leading-relaxed">
+                        Setiap pesanan melewati empat tahap yang terdokumentasi. Kami tidak menyebutnya "magic" — kami
+                        menyebutnya transparansi.
+                    </p>
+                </div>
+
+                <!-- Timeline -->
+                <div class="relative">
+                    <div class="absolute top-8 left-8 right-8 h-0.5 timeline-line hidden md:block"></div>
+
+                    <div class="grid md:grid-cols-4 gap-8 md:gap-6">
+                        <!-- Step 1 -->
+                        <div class="relative" data-aos="fade-up">
+                            <div
+                                class="w-16 h-16 rounded-full bg-primary text-surface flex items-center justify-center mb-6 relative z-10 ring-8 ring-surface">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.8">
+                                    <path d="M12 2 4 6v6c0 5 3.5 9 8 10 4.5-1 8-5 8-10V6l-8-4z" />
+                                    <path d="m9 12 2 2 4-4" />
+                                </svg>
+                            </div>
+                            <div class="tag text-muted mb-2">Langkah 01</div>
+                            <h3 class="font-display text-2xl mb-3">Petani Lokal</h3>
+                            <p class="text-sm text-muted leading-relaxed">
+                                Mitra petani kami di 14 kabupaten Jawa Barat menanam dengan standar pertanian
+                                berkelanjutan. Setiap lahan terdaftar dan diaudit musiman.
+                            </p>
+                            <div class="mt-5 pt-5 border-t border-line text-xs text-muted">
+                                <span class="font-semibold text-ink">140+ petani</span> terverifikasi
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="relative" data-aos="fade-up" data-aos-delay="100">
+                            <div
+                                class="w-16 h-16 rounded-full bg-accent text-ink flex items-center justify-center mb-6 relative z-10 ring-8 ring-surface">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.8">
+                                    <rect x="3" y="4" width="18" height="16" rx="2" />
+                                    <path d="M3 10h18M8 14h3M8 17h6" />
+                                </svg>
+                            </div>
+                            <div class="tag text-muted mb-2">Langkah 02</div>
+                            <h3 class="font-display text-2xl mb-3">FreshFarm Market</h3>
+                            <p class="text-sm text-muted leading-relaxed">
+                                Hasil panen masuk ke pusat sortir kami di Lembang. Tim QC mengecek ukuran, kadar air,
+                                dan kesegaran sebelum dikemas dengan kemasan ramah lingkungan.
+                            </p>
+                            <div class="mt-5 pt-5 border-t border-line text-xs text-muted">
+                                Sortir dalam <span class="font-semibold text-ink">6 jam</span> pasca panen
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="relative" data-aos="fade-up" data-aos-delay="200">
+                            <div
+                                class="w-16 h-16 rounded-full bg-primary text-surface flex items-center justify-center mb-6 relative z-10 ring-8 ring-surface">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.8">
+                                    <path d="M10 17h4V5H2v12h3" />
+                                    <path d="M20 17h2v-3.34a4 4 0 0 0-1.17-2.83L19 9h-5v8h1" />
+                                    <circle cx="7" cy="17" r="2" />
+                                    <circle cx="17" cy="17" r="2" />
+                                </svg>
+                            </div>
+                            <div class="tag text-muted mb-2">Langkah 03</div>
+                            <h3 class="font-display text-2xl mb-3">Pengiriman Terjadwal</h3>
+                            <p class="text-sm text-muted leading-relaxed">
+                                Armada pendingin kami mengantar pada slot yang Anda pilih. Lacak kurir secara real-time
+                                lewat aplikasi atau WhatsApp.
+                            </p>
+                            <div class="mt-5 pt-5 border-t border-line text-xs text-muted">
+                                <span class="font-semibold text-ink">3x seminggu</span> per area
+                            </div>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div class="relative" data-aos="fade-up" data-aos-delay="300">
+                            <div
+                                class="w-16 h-16 rounded-full bg-ink text-surface flex items-center justify-center mb-6 relative z-10 ring-8 ring-surface">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.8">
+                                    <path d="M3 12a9 9 0 1 0 9-9" />
+                                    <path d="m3 4 9 9 3-3" />
+                                </svg>
+                            </div>
+                            <div class="tag text-muted mb-2">Langkah 04</div>
+                            <h3 class="font-display text-2xl mb-3">Konsumen</h3>
+                            <p class="text-sm text-muted leading-relaxed">
+                                Produk tiba dalam kondisi prima. Setiap kemasan dilengkapi QR yang menampilkan asal
+                                lahan, waktu panen, dan nama petani.
+                            </p>
+                            <div class="mt-5 pt-5 border-t border-line text-xs text-muted">
+                                Rata-rata <span class="font-semibold text-ink">48 jam</span> dari lahan
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ DELIVERY SCHEDULE ============ -->
+        <section id="jadwal" class="py-24 lg:py-32 bg-white border-y border-line">
+            <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-12 gap-16 items-start">
+                <div class="lg:col-span-4 lg:sticky lg:top-28" data-aos="fade-right">
+                    <span class="eyebrow text-primary">04 · Jadwal</span>
+                    <h2 class="font-display text-4xl sm:text-5xl mt-4 leading-tight">Minggu kami, <em
+                            class="italic">terbuka</em> untuk Anda.</h2>
+                    <p class="mt-6 text-muted leading-relaxed">
+                        Kami tidak bekerja berdasarkan permintaan semata — kami bekerja berdasarkan ritme musim dan
+                        jadwal panen. Berikut jadwal minggu berjalan.
+                    </p>
+
+                    <div class="mt-10 p-6 bg-surface rounded-2xl border border-line">
+                        <div class="flex items-center gap-3">
+                            <div class="w-2.5 h-2.5 rounded-full bg-secondary animate-pulse"></div>
+                            <span class="tag text-primary">Minggu ini · 9–15 Juni</span>
+                        </div>
+                        <div class="mt-5 space-y-3 text-sm">
+                            <div class="flex justify-between"><span class="text-muted">Total panen</span><span
+                                    class="font-semibold">1.820 kg</span></div>
+                            <div class="flex justify-between"><span class="text-muted">Slot tersisa</span><span
+                                    class="font-semibold text-primary">24 dari 60</span></div>
+                            <div class="flex justify-between"><span class="text-muted">Preorder aktif</span><span
+                                    class="font-semibold">12 produk</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-8" data-aos="fade-left">
+                    <!-- Table-like schedule -->
+                    <div class="divide-y divide-line border border-line rounded-2xl overflow-hidden">
+                        <div
+                            class="grid grid-cols-12 bg-ink text-surface px-6 py-4 text-[10px] uppercase tracking-widest">
+                            <div class="col-span-3">Hari</div>
+                            <div class="col-span-4">Jadwal Panen</div>
+                            <div class="col-span-3">Pengiriman</div>
+                            <div class="col-span-2">Status</div>
+                        </div>
+
+                        <div class="grid grid-cols-12 px-6 py-5 items-center hover:bg-surface transition">
+                            <div class="col-span-3">
+                                <div class="font-display text-lg">Senin</div>
+                                <div class="text-xs text-muted">9 Jun</div>
+                            </div>
+                            <div class="col-span-4 text-sm">
+                                <div class="font-medium">Daun hijau & herbal</div>
+                                <div class="text-xs text-muted mt-0.5">Lembang · 420 kg</div>
+                            </div>
+                            <div class="col-span-3 text-sm">Selasa 07:00–11:00</div>
+                            <div class="col-span-2"><span
+                                    class="tag bg-secondary/15 text-secondary px-2.5 py-1 rounded-full">Aktif</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-12 px-6 py-5 items-center hover:bg-surface transition">
+                            <div class="col-span-3">
+                                <div class="font-display text-lg">Rabu</div>
+                                <div class="text-xs text-muted">11 Jun</div>
+                            </div>
+                            <div class="col-span-4 text-sm">
+                                <div class="font-medium">Umbi & buah batu</div>
+                                <div class="text-xs text-muted mt-0.5">Pangalengan · 680 kg</div>
+                            </div>
+                            <div class="col-span-3 text-sm">Kamis 07:00–11:00</div>
+                            <div class="col-span-2"><span
+                                    class="tag bg-secondary/15 text-secondary px-2.5 py-1 rounded-full">Aktif</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-12 px-6 py-5 items-center hover:bg-surface transition">
+                            <div class="col-span-3">
+                                <div class="font-display text-lg">Jumat</div>
+                                <div class="text-xs text-muted">13 Jun</div>
+                            </div>
+                            <div class="col-span-4 text-sm">
+                                <div class="font-medium">Buah musiman</div>
+                                <div class="text-xs text-muted mt-0.5">Ciwidey · 340 kg</div>
+                            </div>
+                            <div class="col-span-3 text-sm">Sabtu 08:00–12:00</div>
+                            <div class="col-span-2"><span
+                                    class="tag bg-accent/25 text-accent px-2.5 py-1 rounded-full">Preorder</span></div>
+                        </div>
+
+                        <div class="grid grid-cols-12 px-6 py-5 items-center hover:bg-surface transition opacity-60">
+                            <div class="col-span-3">
+                                <div class="font-display text-lg">Minggu</div>
+                                <div class="text-xs text-muted">15 Jun</div>
+                            </div>
+                            <div class="col-span-4 text-sm">
+                                <div class="font-medium">Istirahat lahan</div>
+                                <div class="text-xs text-muted mt-0.5">Rotasi tanaman</div>
+                            </div>
+                            <div class="col-span-3 text-sm">—</div>
+                            <div class="col-span-2"><span
+                                    class="tag bg-ink/10 text-muted px-2.5 py-1 rounded-full">Tutup</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Preorder info -->
+                    <div class="mt-8 grid md:grid-cols-3 gap-5">
+                        <div class="bg-surface border border-line rounded-2xl p-6" data-aos="fade-up">
+                            <div class="tag text-accent mb-4">Preorder</div>
+                            <h4 class="font-display text-xl">Pesan sebelum panen</h4>
+                            <p class="text-sm text-muted mt-2 leading-relaxed">Amankan produk langka seperti strawberry
+                                musiman atau alpukat mentega. Potongan 12% untuk langganan.</p>
+                        </div>
+                        <div class="bg-surface border border-line rounded-2xl p-6" data-aos="fade-up"
+                            data-aos-delay="100">
+                            <div class="tag text-accent mb-4">Langganan</div>
+                            <h4 class="font-display text-xl">Kotak mingguan</h4>
+                            <p class="text-sm text-muted mt-2 leading-relaxed">Paket 5kg atau 10kg dikirim otomatis
+                                setiap Jumat. Skip atau batalkan kapan saja.</p>
+                        </div>
+                        <div class="bg-surface border border-line rounded-2xl p-6" data-aos="fade-up"
+                            data-aos-delay="200">
+                            <div class="tag text-accent mb-4">Kurir</div>
+                            <h4 class="font-display text-xl">Slot waktu</h4>
+                            <p class="text-sm text-muted mt-2 leading-relaxed">Pilih antara slot pagi (07–11) atau sore
+                                (16–20). Armada pendingin 4–8°C.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ SERVICE AREAS ============ -->
+        <section id="area" class="py-24 lg:py-32 bg-surface">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="grid lg:grid-cols-12 gap-12 mb-16">
+                    <div class="lg:col-span-5" data-aos="fade-up">
+                        <span class="eyebrow text-primary">05 · Area Layanan</span>
+                        <h2 class="font-display text-4xl sm:text-5xl mt-4 leading-tight">Saat ini melayani <em
+                                class="italic">tiga provinsi</em>, terus berkembang.</h2>
+                    </div>
+                    <div class="lg:col-span-6 lg:col-start-7 text-muted text-lg leading-relaxed" data-aos="fade-up"
+                        data-aos-delay="100">
+                        Kami memulai dari Bandung Raya pada 2023. Kini jaringan pengiriman mencakup Jabodetabek dan
+                        sebagian Jawa Tengah. Ekspansi ke Yogyakarta dan Surabaya sedang dalam uji coba — daftar tunggu
+                        terbuka.
+                    </div>
+                </div>
+
+                <!-- Map-inspired layout -->
+                <div class="relative bg-white border border-line rounded-3xl p-8 lg:p-12 overflow-hidden"
+                    data-aos="fade-up">
+                    <!-- abstract grid background -->
+                    <div class="absolute inset-0 opacity-[0.05]"
+                        style="background-image: linear-gradient(#1F2937 1px, transparent 1px), linear-gradient(90deg, #1F2937 1px, transparent 1px); background-size: 48px 48px;">
+                    </div>
+
+                    <div class="relative grid md:grid-cols-12 gap-8 items-center">
+                        <!-- Map illustration -->
+                        <div
+                            class="md:col-span-5 aspect-square rounded-2xl bg-surface border border-line p-6 flex items-center justify-center relative overflow-hidden">
+                            <svg viewBox="0 0 400 400" class="w-full h-full">
+                                <!-- abstract java-ish shape -->
+                                <path
+                                    d="M60 220 Q80 180 140 190 Q200 170 260 195 Q320 205 350 230 Q360 260 320 275 Q260 290 200 275 Q140 260 80 270 Q50 260 60 220Z"
+                                    fill="#2E7D32" fill-opacity="0.1" stroke="#2E7D32" stroke-width="1.5" />
+                                <path d="M140 190 Q160 160 200 170 Q230 165 250 190" fill="none" stroke="#2E7D32"
+                                    stroke-width="1" stroke-dasharray="3 3" opacity="0.5" />
+
+                                <!-- Cities -->
+                                <g>
+                                    <circle cx="160" cy="215" r="10" fill="#D4A84F" />
+                                    <circle cx="160" cy="215" r="18" fill="none" stroke="#D4A84F" stroke-width="1"
+                                        opacity="0.5" />
+                                    <text x="160" y="245" text-anchor="middle" font-family="Inter" font-size="10"
+                                        font-weight="600" fill="#1F2937">BANDUNG</text>
+                                </g>
+                                <g>
+                                    <circle cx="125" cy="230" r="6" fill="#2E7D32" />
+                                    <text x="100" y="260" text-anchor="middle" font-family="Inter" font-size="9"
+                                        font-weight="500" fill="#6B7280">Lembang</text>
+                                </g>
+                                <g>
+                                    <circle cx="280" cy="215" r="9" fill="#2E7D32" />
+                                    <text x="280" y="240" text-anchor="middle" font-family="Inter" font-size="10"
+                                        font-weight="600" fill="#1F2937">JAKARTA</text>
+                                </g>
+                                <g>
+                                    <circle cx="220" cy="230" r="5" fill="#4CAF50" />
+                                    <text x="220" y="250" text-anchor="middle" font-family="Inter" font-size="9"
+                                        fill="#6B7280">Cirebon</text>
+                                </g>
+                                <g>
+                                    <circle cx="340" cy="245" r="6" fill="#4CAF50" />
+                                    <text x="340" y="265" text-anchor="middle" font-family="Inter" font-size="9"
+                                        fill="#6B7280">Semarang</text>
+                                </g>
+                                <g>
+                                    <circle cx="110" cy="245" r="4" fill="#6B7280" />
+                                    <text x="80" y="275" text-anchor="middle" font-family="Inter" font-size="9"
+                                        fill="#6B7280">Cianjur</text>
+                                </g>
+
+                                <!-- Legend -->
+                                <g transform="translate(20, 20)">
+                                    <rect width="100" height="60" fill="#FAFAF7" stroke="#E8E6DD" />
+                                    <circle cx="15" cy="15" r="5" fill="#D4A84F" />
+                                    <text x="28" y="18" font-family="Inter" font-size="9" fill="#1F2937">Pusat</text>
+                                    <circle cx="15" cy="32" r="4" fill="#2E7D32" />
+                                    <text x="28" y="35" font-family="Inter" font-size="9" fill="#1F2937">Kota
+                                        utama</text>
+                                    <circle cx="15" cy="48" r="3" fill="#4CAF50" />
+                                    <text x="28" y="51" font-family="Inter" font-size="9" fill="#1F2937">Mitra</text>
+                                </g>
+                            </svg>
+                        </div>
+
+                        <!-- Cities list -->
+                        <div class="md:col-span-7 space-y-5">
+                            <div class="border-b border-line pb-5" data-aos="fade-up">
+                                <div class="flex items-baseline justify-between mb-2">
+                                    <h4 class="font-display text-xl">Bandung Raya</h4>
+                                    <span class="tag bg-accent/20 text-accent px-2.5 py-1 rounded-full">HQ</span>
+                                </div>
+                                <p class="text-sm text-muted mb-3">Kota Bandung, Kota Cimahi, Kabupaten Bandung, Bandung
+                                    Barat, Lembang, Ciwidey, Pangalengan.</p>
+                                <div class="flex items-center gap-5 text-xs">
+                                    <span class="flex items-center gap-1.5"><span
+                                            class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Pengiriman
+                                        3x/minggu</span>
+                                    <span>Estimasi: 6–12 jam</span>
+                                </div>
+                            </div>
+
+                            <div class="border-b border-line pb-5" data-aos="fade-up" data-aos-delay="100">
+                                <div class="flex items-baseline justify-between mb-2">
+                                    <h4 class="font-display text-xl">Jabodetabek</h4>
+                                    <span
+                                        class="tag bg-secondary/15 text-secondary px-2.5 py-1 rounded-full">Aktif</span>
+                                </div>
+                                <p class="text-sm text-muted mb-3">Jakarta Selatan, Jakarta Pusat, Tangerang Selatan,
+                                    Depok, Bekasi, Bogor Kota.</p>
+                                <div class="flex items-center gap-5 text-xs">
+                                    <span class="flex items-center gap-1.5"><span
+                                            class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Pengiriman
+                                        2x/minggu</span>
+                                    <span>Estimasi: 12–24 jam</span>
+                                </div>
+                            </div>
+
+                            <div class="border-b border-line pb-5" data-aos="fade-up" data-aos-delay="200">
+                                <div class="flex items-baseline justify-between mb-2">
+                                    <h4 class="font-display text-xl">Jawa Tengah Utara</h4>
+                                    <span class="tag bg-accent/20 text-accent px-2.5 py-1 rounded-full">Baru</span>
+                                </div>
+                                <p class="text-sm text-muted mb-3">Semarang Kota, Solo, Magelang, Salatiga.</p>
+                                <div class="flex items-center gap-5 text-xs">
+                                    <span class="flex items-center gap-1.5"><span
+                                            class="w-1.5 h-1.5 rounded-full bg-accent"></span> Pengiriman
+                                        1x/minggu</span>
+                                    <span>Estimasi: 24–36 jam</span>
+                                </div>
+                            </div>
+
+                            <div class="pt-2" data-aos="fade-up" data-aos-delay="300">
+                                <a href="#"
+                                    class="inline-flex items-center gap-2 text-sm font-medium hover:text-primary transition">
+                                    Cek kode pos Anda
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path d="M5 12h14M13 5l7 7-7 7" />
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ SUSTAINABILITY ============ -->
+        <section id="cerita" class="py-24 lg:py-32 bg-ink text-surface relative overflow-hidden">
+            <div class="absolute inset-0 grain opacity-30"></div>
+            <div class="relative max-w-7xl mx-auto px-6">
+                <div class="grid lg:grid-cols-12 gap-16 items-start">
+                    <div class="lg:col-span-5" data-aos="fade-right">
+                        <span class="eyebrow text-accent">06 · Keberlanjutan</span>
+                        <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl mt-6 leading-[1.05]">Kami tidak hanya
+                            <em class="italic text-accent">menjual</em> produk. Kami membangun <span
+                                class="underline decoration-accent decoration-2 underline-offset-[10px]">ekosistem</span>.
+                        </h2>
+                        <p class="mt-8 text-surface/70 text-lg leading-relaxed">
+                            Setiap transaksi di FreshFarm Market adalah voting untuk jenis sistem pangan yang kita
+                            inginkan. Berikut empat pilar yang kami jalankan sejak hari pertama.
+                        </p>
+
+                        <!-- Stats -->
+                        <div class="mt-12 grid grid-cols-2 gap-6">
+                            <div>
+                                <div class="font-display text-5xl font-medium">78<span class="text-accent">%</span>
+                                </div>
+                                <div class="text-xs uppercase tracking-wider text-surface/60 mt-2">Harga sampai ke
+                                    petani</div>
+                            </div>
+                            <div>
+                                <div class="font-display text-5xl font-medium">24<span class="text-accent">t</span>
+                                </div>
+                                <div class="text-xs uppercase tracking-wider text-surface/60 mt-2">Limbah pangan
+                                    terselamatkan</div>
+                            </div>
+                            <div>
+                                <div class="font-display text-5xl font-medium">14<span class="text-accent">k</span>
+                                </div>
+                                <div class="text-xs uppercase tracking-wider text-surface/60 mt-2">Keluarga berlangganan
+                                </div>
+                            </div>
+                            <div>
+                                <div class="font-display text-5xl font-medium">92<span class="text-accent">%</span>
+                                </div>
+                                <div class="text-xs uppercase tracking-wider text-surface/60 mt-2">Kemasan dapat
+                                    dikompos</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-6 lg:col-start-7 space-y-6" data-aos="fade-left">
+                        <div class="rounded-3xl overflow-hidden aspect-[16/10] shadow-2xl">
+                            <img src="assets/sustainability_bg.png"
+                                class="w-full h-full object-cover" alt="Keberlanjutan" />
+                        </div>
+
+                        <div class="space-y-4">
+                            <details
+                                class="group bg-surface/5 border border-surface/10 rounded-2xl p-6 open:bg-surface/10">
+                                <summary class="flex items-center justify-between">
+                                    <div class="flex items-center gap-5">
+                                        <span class="font-display text-2xl text-accent">01</span>
+                                        <h4 class="font-display text-xl">Langsung dari petani</h4>
+                                    </div>
+                                    <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="1.8">
+                                        <path d="m6 9 6 6 6-6" />
+                                    </svg>
+                                </summary>
+                                <p class="mt-5 text-surface/70 leading-relaxed max-w-xl">
+                                    Tidak ada tengkulak, tidak ada distributor berlapis. Petani menerima harga yang
+                                    disepakati di awal musim tanam — biasanya 40–60% lebih tinggi dari harga pasar
+                                    tradisional.
+                                </p>
+                            </details>
+
+                            <details
+                                class="group bg-surface/5 border border-surface/10 rounded-2xl p-6 open:bg-surface/10">
+                                <summary class="flex items-center justify-between">
+                                    <div class="flex items-center gap-5">
+                                        <span class="font-display text-2xl text-accent">02</span>
+                                        <h4 class="font-display text-xl">Harga adil & transparan</h4>
+                                    </div>
+                                    <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="1.8">
+                                        <path d="m6 9 6 6 6-6" />
+                                    </svg>
+                                </summary>
+                                <p class="mt-5 text-surface/70 leading-relaxed max-w-xl">
+                                    Setiap label harga menampilkan struktur biaya: berapa yang masuk ke petani, biaya
+                                    logistik, dan biaya platform. Tidak ada biaya tersembunyi, tidak ada markup tak
+                                    wajar.
+                                </p>
+                            </details>
+
+                            <details
+                                class="group bg-surface/5 border border-surface/10 rounded-2xl p-6 open:bg-surface/10">
+                                <summary class="flex items-center justify-between">
+                                    <div class="flex items-center gap-5">
+                                        <span class="font-display text-2xl text-accent">03</span>
+                                        <h4 class="font-display text-xl">Mengurangi limbah pangan</h4>
+                                    </div>
+                                    <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="1.8">
+                                        <path d="m6 9 6 6 6-6" />
+                                    </svg>
+                                </summary>
+                                <p class="mt-5 text-surface/70 leading-relaxed max-w-xl">
+                                    Sistem preorder memastikan panen disesuaikan dengan permintaan nyata. Produk
+                                    "imperfect" kami jual dengan harga diskon — tetap segar, hanya kurang sempurna
+                                    bentuknya.
+                                </p>
+                            </details>
+
+                            <details
+                                class="group bg-surface/5 border border-surface/10 rounded-2xl p-6 open:bg-surface/10">
+                                <summary class="flex items-center justify-between">
+                                    <div class="flex items-center gap-5">
+                                        <span class="font-display text-2xl text-accent">04</span>
+                                        <h4 class="font-display text-xl">Mendukung pertanian berkelanjutan</h4>
+                                    </div>
+                                    <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="1.8">
+                                        <path d="m6 9 6 6 6-6" />
+                                    </svg>
+                                </summary>
+                                <p class="mt-5 text-surface/70 leading-relaxed max-w-xl">
+                                    Kami bekerja sama dengan IPB dan Balai Penelitian Tanah untuk pelatihan rotasi
+                                    tanaman, pengendalian hama terpadu, dan sertifikasi organik bagi petani mitra.
+                                </p>
+                            </details>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ TESTIMONIALS ============ -->
+        <section class="py-24 lg:py-32 bg-surface">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="flex items-end justify-between mb-16 flex-wrap gap-6">
+                    <div class="max-w-xl" data-aos="fade-up">
+                        <span class="eyebrow text-primary">07 · Suara Pelanggan</span>
+                        <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl mt-4 leading-tight">Kata mereka yang
+                            sudah <em class="italic">berlangganan</em>.</h2>
+                    </div>
+                    <div class="flex items-center gap-3" data-aos="fade-up" data-aos-delay="100">
+                        <div class="flex -space-x-2">
+                            <img src="assets/avatar_1.png"
+                                class="w-10 h-10 rounded-full border-2 border-surface object-cover" alt="" />
+                            <img src="assets/farmer_portrait.png"
+                                class="w-10 h-10 rounded-full border-2 border-surface object-cover" alt="" />
+                            <img src="assets/avatar_1.png"
+                                class="w-10 h-10 rounded-full border-2 border-surface object-cover" alt="" />
+                            <img src="assets/farmer_portrait.png"
+                                class="w-10 h-10 rounded-full border-2 border-surface object-cover" alt="" />
+                        </div>
+                        <div class="text-sm">
+                            <div class="flex items-center gap-1 text-accent">★★★★★</div>
+                            <div class="text-muted text-xs">14.237 ulasan</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6">
+                    <!-- Testimonial 1 -->
+                    <figure class="bg-white border border-line rounded-3xl p-8 flex flex-col justify-between"
+                        data-aos="fade-up">
+                        <div>
+                            <svg width="34" height="34" viewBox="0 0 24 24" fill="#D4A84F">
+                                <path d="M7 7h3v3H7zm0 6h3v3H7zM14 7h3v3h-3zm0 6h3v3h-3z" />
+                            </svg>
+                            <blockquote class="font-display text-xl lg:text-2xl leading-snug mt-5">
+                                "Selada dari FreshFarm beda — renyah sampai hari keempat. Anak saya yang biasanya anti
+                                sayur, sekarang minta dibawakan bekal salad."
+                            </blockquote>
+                            <div class="mt-3 text-sm text-muted">Berlangganan 8 bulan</div>
+                        </div>
+                        <figcaption class="mt-8 pt-6 border-t border-line flex items-center gap-4">
+                            <img src="assets/avatar_1.png"
+                                class="w-12 h-12 rounded-full object-cover" alt="" />
+                            <div>
+                                <div class="font-medium">Rina Hartono</div>
+                                <div class="text-xs text-muted">Arsitek · Bandung</div>
+                            </div>
+                        </figcaption>
+                    </figure>
+
+                    <!-- Testimonial 2 -->
+                    <figure class="bg-primary text-surface rounded-3xl p-8 flex flex-col justify-between"
+                        data-aos="fade-up" data-aos-delay="100">
+                        <div>
+                            <svg width="34" height="34" viewBox="0 0 24 24" fill="#D4A84F">
+                                <path d="M7 7h3v3H7zm0 6h3v3H7zM14 7h3v3h-3zm0 6h3v3h-3z" />
+                            </svg>
+                            <blockquote class="font-display text-xl lg:text-2xl leading-snug mt-5">
+                                "Untuk restoran, konsistensi adalah segalanya. FreshFarm satu-satunya supplier yang
+                                jadwal pengirimannya bisa saya andalkan tanpa telepon pagi-pagi."
+                            </blockquote>
+                            <div class="mt-3 text-sm text-surface/70">Pemilik restoran · B2B</div>
+                        </div>
+                        <figcaption class="mt-8 pt-6 border-t border-surface/20 flex items-center gap-4">
+                            <img src="assets/farmer_portrait.png"
+                                class="w-12 h-12 rounded-full object-cover" alt="" />
+                            <div>
+                                <div class="font-medium">Aditya Pratama</div>
+                                <div class="text-xs text-surface/70">Chef & pemilik "Sore"</div>
+                            </div>
+                        </figcaption>
+                    </figure>
+
+                    <!-- Testimonial 3 -->
+                    <figure class="bg-white border border-line rounded-3xl p-8 flex flex-col justify-between"
+                        data-aos="fade-up" data-aos-delay="200">
+                        <div>
+                            <svg width="34" height="34" viewBox="0 0 24 24" fill="#D4A84F">
+                                <path d="M7 7h3v3H7zm0 6h3v3H7zM14 7h3v3h-3zm0 6h3v3h-3z" />
+                            </svg>
+                            <blockquote class="font-display text-xl lg:text-2xl leading-snug mt-5">
+                                "Saya suka bisa scan QR di kemasan dan lihat siapa yang menanam. Rasanya lebih dekat
+                                dengan makanan. Harga juga masuk akal untuk kualitas seperti ini."
+                            </blockquote>
+                            <div class="mt-3 text-sm text-muted">Ibu dua anak</div>
+                        </div>
+                        <figcaption class="mt-8 pt-6 border-t border-line flex items-center gap-4">
+                            <img src="assets/avatar_1.png"
+                                class="w-12 h-12 rounded-full object-cover" alt="" />
+                            <div>
+                                <div class="font-medium">Maya Safitri</div>
+                                <div class="text-xs text-muted">Content writer · Jakarta</div>
+                            </div>
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ CTA ============ -->
+        <section id="belanja" class="py-24 lg:py-32 bg-surface">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="relative rounded-[2rem] overflow-hidden bg-gradient-to-br from-primary via-primary to-ink px-6 py-12 sm:p-10 lg:p-20 text-surface"
+                    data-aos="fade-up">
+                    <!-- decorative -->
+                    <svg class="absolute -top-10 -right-10 opacity-10" width="360" height="360" viewBox="0 0 200 200"
+                        fill="none">
+                        <circle cx="100" cy="100" r="90" stroke="currentColor" stroke-width="1" />
+                        <circle cx="100" cy="100" r="70" stroke="currentColor" stroke-width="1" />
+                        <circle cx="100" cy="100" r="50" stroke="currentColor" stroke-width="1" />
+                    </svg>
+                    <img src="assets/hero_bg.png"
+                        class="absolute inset-0 w-full h-full object-cover opacity-15 mix-blend-overlay" alt="" />
+
+                    <div class="relative grid lg:grid-cols-12 gap-10 items-end">
+                        <div class="lg:col-span-7">
+                            <span class="eyebrow text-accent">Pesan Sekarang</span>
+                            <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl mt-5 leading-[1.05]">
+                                Keranjang pertama Anda, <em class="italic text-accent">gratis ongkir</em>.
+                            </h2>
+                            <p class="mt-6 text-surface/80 text-lg leading-relaxed max-w-lg">
+                                Daftar dalam 30 detik. Pilih paket mingguan atau belanja satuan. Tidak ada kontrak,
+                                tidak ada komitmen — berhenti kapan pun Anda mau.
+                            </p>
+                        </div>
+                        <div class="lg:col-span-5">
+                            <form class="bg-surface/10 backdrop-blur border border-surface/20 rounded-2xl p-6">
+                                <label class="text-xs uppercase tracking-widest text-surface/70">Kode pos pengiriman</label>
+                                <div class="flex flex-col sm:flex-row gap-3 mt-4">
+                                    <input type="text" placeholder="contoh: 40132"
+                                        class="flex-1 bg-surface text-ink rounded-full px-5 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent w-full" />
+                                    <button type="button"
+                                        class="bg-accent text-ink font-semibold px-6 py-3 rounded-full hover:bg-white transition text-sm whitespace-nowrap w-full sm:w-auto">Cek</button>
+                                </div>
+                                <p class="text-xs text-surface/60 mt-3">Atau hubungi kami di <a href="tel:0812345678"
+                                        class="underline underline-offset-4">0812-345-678</a></p>
+
+                                <div
+                                    class="mt-6 pt-6 border-t border-surface/15 flex items-center justify-between text-xs">
+                                    <span class="flex items-center gap-2"><span
+                                            class="w-1.5 h-1.5 rounded-full bg-accent"></span> 14 hari garansi
+                                        segar</span>
+                                    <span class="flex items-center gap-2"><span
+                                            class="w-1.5 h-1.5 rounded-full bg-accent"></span> Pembayaran aman</span>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ FOOTER ============ -->
+        <footer class="bg-ink text-surface/80 pt-20 pb-10">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="grid lg:grid-cols-12 gap-12 pb-16 border-b border-surface/15">
+                    <div class="lg:col-span-5">
+                        <a href="#top" class="flex items-center gap-2.5">
+                            <svg width="32" height="32" viewBox="0 0 40 40" fill="none">
+                                <circle cx="20" cy="20" r="19" stroke="#D4A84F" stroke-width="1.5" />
+                                <path d="M20 8 C14 14 14 26 20 32 C26 26 26 14 20 8Z" fill="#D4A84F" />
+                                <path d="M20 8 L20 32" stroke="#1F2937" stroke-width="1" />
+                            </svg>
+                            <span class="font-display text-2xl font-semibold text-surface">FreshFarm<span
+                                    class="text-accent">.</span></span>
+                        </a>
+                        <p class="mt-6 max-w-md leading-relaxed">
+                            Platform marketplace pertanian yang menghubungkan petani lokal dengan konsumen modern.
+                            Beroperasi sejak 2023 di Jawa Barat.
+                        </p>
+                        <div class="mt-8 flex items-center gap-3">
+                            <a href="#" aria-label="Instagram"
+                                class="w-10 h-10 rounded-full border border-surface/20 flex items-center justify-center hover:bg-accent hover:text-ink hover:border-accent transition">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.8">
+                                    <rect x="3" y="3" width="18" height="18" rx="5" />
+                                    <circle cx="12" cy="12" r="4" />
+                                    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
+                                </svg>
+                            </a>
+                            <a href="#" aria-label="TikTok"
+                                class="w-10 h-10 rounded-full border border-surface/20 flex items-center justify-center hover:bg-accent hover:text-ink hover:border-accent transition">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M16 3v3.5a5 5 0 0 0 5 5v3a8 8 0 0 1-5-1.8V16a6 6 0 1 1-6-6v3a3 3 0 1 0 3 3V3h3z" />
+                                </svg>
+                            </a>
+                            <a href="#" aria-label="WhatsApp"
+                                class="w-10 h-10 rounded-full border border-surface/20 flex items-center justify-center hover:bg-accent hover:text-ink hover:border-accent transition">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M20 3.5A11 11 0 0 0 3.3 17.7L2 22l4.4-1.3A11 11 0 1 0 20 3.5zM12 20a8 8 0 0 1-4.1-1.1l-.3-.2-2.6.8.8-2.6-.2-.3A8 8 0 1 1 12 20zm4.4-5.7c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.3-2.9c-.2-.3 0-.5.2-.7l.5-.5c.1-.1.1-.3 0-.4l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11 11 0 0 0 4.4 3.9c.6.2 1 .3 1.4.4a3 3 0 0 0 1.5 0 2.4 2.4 0 0 0 1.6-1.1 2 2 0 0 0 .1-1.1c0-.1-.2-.2-.4-.3z" />
+                                </svg>
+                            </a>
+                            <a href="#" aria-label="LinkedIn"
+                                class="w-10 h-10 rounded-full border border-surface/20 flex items-center justify-center hover:bg-accent hover:text-ink hover:border-accent transition">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M4 4h4v16H4zM6 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 8h4v2h.1a4.3 4.3 0 0 1 3.9-2c4.2 0 5 2.8 5 6.4V20h-4v-5c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V20h-4z" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 grid sm:grid-cols-3 gap-8">
+                        <div>
+                            <h5 class="text-xs uppercase tracking-widest text-surface mb-5">Layanan</h5>
+                            <ul class="space-y-3 text-sm">
+                                <li><a href="#katalog" class="hover:text-accent transition">Katalog Produk</a></li>
+                                <li><a href="#jadwal" class="hover:text-accent transition">Jadwal Panen</a></li>
+                                <li><a href="#" class="hover:text-accent transition">Langganan Mingguan</a></li>
+                                <li><a href="#" class="hover:text-accent transition">Preorder Musiman</a></li>
+                                <li><a href="#" class="hover:text-accent transition">Program B2B</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h5 class="text-xs uppercase tracking-widest text-surface mb-5">Perusahaan</h5>
+                            <ul class="space-y-3 text-sm">
+                                <li><a href="#cerita" class="hover:text-accent transition">Tentang Kami</a></li>
+                                <li><a href="#" class="hover:text-accent transition">Cerita Petani</a></li>
+                                <li><a href="#" class="hover:text-accent transition">Keberlanjutan</a></li>
+                                <li><a href="#" class="hover:text-accent transition">Karir</a></li>
+                                <li><a href="#" class="hover:text-accent transition">Press Kit</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h5 class="text-xs uppercase tracking-widest text-surface mb-5">Kontak</h5>
+                            <ul class="space-y-3 text-sm">
+                                <li>Jl. Raya Lembang No. 88<br />Bandung Barat, 40391</li>
+                                <li><a href="mailto:halo@freshfarm.id"
+                                        class="hover:text-accent transition">halo@freshfarm.id</a></li>
+                                <li><a href="tel:0812345678" class="hover:text-accent transition">0812-345-678</a></li>
+                                <li class="text-xs text-surface/50 pt-2">Senin–Sabtu · 07:00–18:00 WIB</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Large wordmark -->
+                <div class="py-16 text-center overflow-hidden">
+                    <div
+                        class="font-display text-[18vw] lg:text-[14vw] leading-none text-surface/5 select-none whitespace-nowrap">
+                        FreshFarm.</div>
+                </div>
+
+                <div
+                    class="flex flex-wrap items-center justify-between gap-4 text-xs text-surface/50 pt-6 border-t border-surface/10">
+                    <div>© 2026 FreshFarm Market · PT Lahan Segar Nusantara · Semua hak dilindungi.</div>
+                    <div class="flex items-center gap-6">
+                        <a href="#" class="hover:text-accent transition">Syarat Layanan</a>
+                        <a href="#" class="hover:text-accent transition">Kebijakan Privasi</a>
+                        <a href="#" class="hover:text-accent transition">Sertifikasi Organik</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            easing: 'ease-out-cubic',
+            once: true,
+            offset: 60
+        });
+
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIconPath = document.getElementById('menu-icon-path');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        const mainHeader = document.getElementById('main-header');
+        let isMenuOpen = false;
+
+        function toggleMenu() {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                mobileMenu.classList.remove('closed');
+                mobileMenu.classList.add('open');
+                menuIconPath.setAttribute('d', 'M6 18L18 6M6 6l12 12');
+                document.body.style.overflow = 'hidden';
+                mainHeader.classList.remove('bg-surface/90', 'backdrop-blur-md');
+                mainHeader.classList.add('bg-surface');
+            } else {
+                mobileMenu.classList.remove('open');
+                mobileMenu.classList.add('closed');
+                menuIconPath.setAttribute('d', 'M3 12h18M3 6h18M3 18h18');
+                document.body.style.overflow = '';
+                mainHeader.classList.add('bg-surface/90', 'backdrop-blur-md');
+                mainHeader.classList.remove('bg-surface');
+            }
+        }
+
+        menuToggle.addEventListener('click', toggleMenu);
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', toggleMenu);
+        });
+    </script>
+</body>
+
+</html>
